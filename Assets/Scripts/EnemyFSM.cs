@@ -95,6 +95,7 @@ public class EnemyFSM : MonoBehaviour
     Vector3 _lastIgnoredNoisePos;
     float _ignoreSameNoiseUntil;
     int _ignoredNoisePriority;
+    bool _activeNoiseRepeating; //마지막으로 받아들인 소음이 반복형(라디오)인지
 
     NavMeshAgent _agent;
     EnemyVision _vision;
@@ -147,6 +148,12 @@ public class EnemyFSM : MonoBehaviour
     //Agent가 실제 NavMesh 이동을 수행할 수 있는 상태인지 확인
     bool AgentReady => _agent != null && _agent.enabled && _agent.isOnNavMesh;
 
+    bool CanCalculatePath()
+    {
+        if(!AgentReady) return false;
+        if (_path == null) _path = new NavMeshPath();
+        return true;
+    }
     //GameManager를 연결하지 않은 AI 단독 테스트는 허용
     bool GameEnded => _gameManger != null && !_gameManger.IsPlaying;
     //기존 배열에 경로 좌표를 저장한다. 배열이 부족한 경우에만 크기를 늘림
@@ -430,7 +437,7 @@ public class EnemyFSM : MonoBehaviour
         TurnDirection = 0f;
         if(_currentState == EnemyState.Patrol || _currentState == EnemyState.Return)
         {
-            if(_currentState == EnemyState.Return && _activeNoisePriority > 0)
+            if(_currentState == EnemyState.Return && _activeNoisePriority > 0 && _activeNoiseRepeating)
             {
                 _lastIgnoredNoisePos = _noisePosition;
                 _ignoredNoisePriority = _activeNoisePriority;
@@ -440,6 +447,7 @@ public class EnemyFSM : MonoBehaviour
             _detectionAmount = 0f;
 
             _activeNoisePriority = 0;
+            _activeNoiseRepeating = false;
             _lastNoiseHeardTime = float.NegativeInfinity;
         }
 
@@ -669,6 +677,7 @@ public class EnemyFSM : MonoBehaviour
     //최초 수색 위치 주변의 도달 가능한 NavMesh 지점을 찾아 이동
     bool TryMoveToRandomSearchPoint()
     {
+        if(!CanCalculatePath()) return false;
         NavMeshQueryFilter filter = new NavMeshQueryFilter
         {
             agentTypeID = _agent.agentTypeID,
@@ -742,6 +751,11 @@ public class EnemyFSM : MonoBehaviour
     //목적지까지 이동 가능한 경로를 찾아 이동 시작
     void MoveTo(Vector3 position, bool turnBeforeMove = false)
     {
+        if (!CanCalculatePath())
+        {
+            StopMoving();
+            return;
+        }
         //현재 Agent의 종류와 이동 가능한 영역에 맞춰 검색
         NavMeshQueryFilter filter = new NavMeshQueryFilter
         {
@@ -791,7 +805,7 @@ public class EnemyFSM : MonoBehaviour
     }
 
     //들리는 범위와 소음 우선순위를 확인하고 소음 조사 시작
-    public void HearNoise(Vector3 position, float hearingRadius,int priority =2)
+    public void HearNoise(Vector3 position, float hearingRadius,int priority = 2, bool isRepeating = false)
     {
         if (Time.time < _ignoreSameNoiseUntil && priority <= _ignoredNoisePriority && (position - _lastIgnoredNoisePos).sqrMagnitude <= 1f)
             return;
@@ -821,6 +835,7 @@ public class EnemyFSM : MonoBehaviour
         bool samePosition = difference.sqrMagnitude <= 0.5f * 0.5f;
 
         _activeNoisePriority = priority;
+        _activeNoiseRepeating = isRepeating;
         _lastNoiseHeardTime = Time.time; //이동하거나 수색 중이어도 소음이 계속 들리는 정보는 갱신
 
         //같은 위치의 소리는 들린 시간만 갱신하고 이동은 다시 시작하지 않음
@@ -985,6 +1000,7 @@ public class EnemyFSM : MonoBehaviour
     //실제 이동 경로가 가장 짧은 순찰 지점을 복귀 위치로 선택
     void SelectClosestPatrolPoint()
     {
+        if (!CanCalculatePath()) return;
         float shortestDistance = Mathf.Infinity;
         int closestIndex = _patrolIndex;
 

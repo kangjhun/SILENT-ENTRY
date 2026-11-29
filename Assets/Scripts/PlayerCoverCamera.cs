@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using Unity.Cinemachine;
 [DefaultExecutionOrder(-100)]
 [RequireComponent(typeof(CinemachineOrbitalFollow))]
@@ -6,28 +6,28 @@ using Unity.Cinemachine;
 [RequireComponent(typeof(CinemachineInputAxisController))]
 public class PlayerCoverCamera : MonoBehaviour
 {
-    [Header("ÇÃ·¹ÀÌ¾î ÂüÁ¶")]
+    [Header("í”Œë ˆì´ì–´ ì°¸ì¡°")]
     [SerializeField] PlayerCover _cover;
 
-    [Header("¾öÆó Ä«¸Ş¶ó ¹èÄ¡")]
+    [Header("ì—„í ì¹´ë©”ë¼ ë°°ì¹˜")]
     [SerializeField, Min(0.1f)] float _coverRadius = 1.8f;
 
     [SerializeField] float _coverHeight = 1.5f;
 
-    [Tooltip("Ä«¸Ş¶ó È¸Àü Áß½ÉÀ» º® ¹Ù±ùÀ¸·Î ÀÌµ¿ÇÏ´Â °Å¸®")]
+    [Tooltip("ì¹´ë©”ë¼ íšŒì „ ì¤‘ì‹¬ì„ ë²½ ë°”ê¹¥ìœ¼ë¡œ ì´ë™í•˜ëŠ” ê±°ë¦¬")]
     [SerializeField, Min(0f)] float _outwardOffset = 0.5f;
 
-    [Tooltip("Ä«¸Ş¶ó È¸Àü Áß½ÉÀ» °üÂû ¹æÇâÀ¸·Î ÀÌµ¿ÇÏ´Â °Å¸®")]
+    [Tooltip("ì¹´ë©”ë¼ íšŒì „ ì¤‘ì‹¬ì„ ê´€ì°° ë°©í–¥ìœ¼ë¡œ ì´ë™í•˜ëŠ” ê±°ë¦¬")]
     [SerializeField, Min(0f)] float _sideOffset = 0.35f;
 
-    [Tooltip("Ä³¸¯ÅÍ¸¦ È­¸é ÁÂ¿ì·Î ¹èÄ¡ÇÏ´Â Á¤µµ")]
+    [Tooltip("ìºë¦­í„°ë¥¼ í™”ë©´ ì¢Œìš°ë¡œ ë°°ì¹˜í•˜ëŠ” ì •ë„")]
     [SerializeField, Range(0f, 0.4f)] float _screenOffset = 0.22f;
 
-    [Header("º® ³¡ ÀÚµ¿ °üÂû")]
-    [Tooltip("ÀÌ °Å¸®¸¸Å­ ¿·À» °Ë»çÇØ¼­ º® ³¡ °üÂû ½ÃÀÛ")]
+    [Header("ë²½ ë ìë™ ê´€ì°°")]
+    [Tooltip("ì´ ê±°ë¦¬ë§Œí¼ ì˜†ì„ ê²€ì‚¬í•´ì„œ ë²½ ë ê´€ì°° ì‹œì‘")]
     [SerializeField, Min(0f)] float _edgeEnterDistance = 0.15f;
 
-    [Tooltip("º® ³¡ °üÂûÀ» À¯ÁöÇÒ °Ë»ç °Å¸®. ½ÃÀÛ °Å¸®º¸´Ù Å©°Ô ¼³Á¤")]
+    [Tooltip("ë²½ ë ê´€ì°°ì„ ìœ ì§€í•  ê²€ì‚¬ ê±°ë¦¬. ì‹œì‘ ê±°ë¦¬ë³´ë‹¤ í¬ê²Œ ì„¤ì •")]
     [SerializeField, Min(0f)] float _edgeKeepDistance = 0.3f;
 
     [SerializeField, Min(0f)]
@@ -40,7 +40,7 @@ public class PlayerCoverCamera : MonoBehaviour
 
     [SerializeField] Vector2 _verticalRange = new Vector2(-10f, 20f);
 
-    [Header("Ä«¸Ş¶ó ÀüÈ¯")]
+    [Header("ì¹´ë©”ë¼ ì „í™˜")]
     [SerializeField, Min(0.01f)] float _blendSpeed = 10f;
 
     CinemachineOrbitalFollow _orbit;
@@ -52,9 +52,9 @@ public class PlayerCoverCamera : MonoBehaviour
     Vector2 _normalScreenPosition;
 
     bool _wasInCover;
-    //1ÀÌ¸é º®À» µû¶ó ¿À¸¥ÂÊ, -1ÀÌ¸é ¿ŞÂÊ °üÂû
+    //1ì´ë©´ ë²½ì„ ë”°ë¼ ì˜¤ë¥¸ìª½, -1ì´ë©´ ì™¼ìª½ ê´€ì°°
     int _side = 1;
-    //ÇöÀç °üÂû ÁßÀÎ º® ³¡ ¹æÇâ. 0ÀÌ¸é º® ³¡ °üÂû ÁßÀÌ ¾Æ´Ô
+    //í˜„ì¬ ê´€ì°° ì¤‘ì¸ ë²½ ë ë°©í–¥. 0ì´ë©´ ë²½ ë ê´€ì°° ì¤‘ì´ ì•„ë‹˜
     int _edgeSide;
 
     float _lookYaw;
@@ -68,7 +68,7 @@ public class PlayerCoverCamera : MonoBehaviour
 
         if(_cover == null)
         {
-            Debug.LogError("PlayerCoverCamera¿¡ PlayerCover¸¦ ¿¬°áÇÏ¼¼¿ä.");
+            Debug.LogError("PlayerCoverCameraì— PlayerCoverë¥¼ ì—°ê²°í•˜ì„¸ìš”.");
             enabled = false;
             return;
         }
@@ -77,7 +77,7 @@ public class PlayerCoverCamera : MonoBehaviour
     
     void SaveNormalSettings()
     {
-        //¾öÆó ÇØÁ¦ ½Ã µ¹¾Æ°¥ ±âÁ¸ ¼³Á¤ ÀúÀå
+        //ì—„í í•´ì œ ì‹œ ëŒì•„ê°ˆ ê¸°ì¡´ ì„¤ì • ì €ì¥
         _normalRadius = _orbit.Radius;
         _normalOffset = _orbit.TargetOffset;
         _normalScreenPosition = _composer.Composition.ScreenPosition;
@@ -89,14 +89,14 @@ public class PlayerCoverCamera : MonoBehaviour
     {
         bool inCover = _cover.IsInCover;
         bool canLook = Cursor.lockState == CursorLockMode.Locked && Time.timeScale > 0f;
-        //Æò¼Ò¿¡´Â CinemachineÀÌ ¸¶¿ì½º ÀÔ·Â Ã³¸®
-        //¾öÆó Áß¿¡´Â ÀÌ ½ºÅ©¸³Æ®°¡ Á÷Á¢ Ã³¸®
+        //í‰ì†Œì—ëŠ” Cinemachineì´ ë§ˆìš°ìŠ¤ ì…ë ¥ ì²˜ë¦¬
+        //ì—„í ì¤‘ì—ëŠ” ì´ ìŠ¤í¬ë¦½íŠ¸ê°€ ì§ì ‘ ì²˜ë¦¬
         _inputController.enabled = canLook && !inCover;
 
         if(inCover && !_wasInCover)
         {
             _edgeSide = 0;
-            //ÇöÀç Ä«¸Ş¶ó ¹æÇâ°ú °¡±î¿î °üÂû ¹æÇâ ¼±ÅÃ
+            //í˜„ì¬ ì¹´ë©”ë¼ ë°©í–¥ê³¼ ê°€ê¹Œìš´ ê´€ì°° ë°©í–¥ ì„ íƒ
             Camera mainCamera = Camera.main;
 
             Vector3 cameraForward = mainCamera != null ? mainCamera.transform.forward : _cover.WallRight;
@@ -106,18 +106,18 @@ public class PlayerCoverCamera : MonoBehaviour
             _lookYaw = 0f;
             _lookPitch = Mathf.Clamp(_orbit.VerticalAxis.Value, _verticalRange.x, _verticalRange.y);
         }
-        //º® ³¡¿¡¼­´Â Åë·Î°¡ ÀÖ´Â ÂÊÀ¸·Î ÀÚµ¿ ¼±ÅÃ
+        //ë²½ ëì—ì„œëŠ” í†µë¡œê°€ ìˆëŠ” ìª½ìœ¼ë¡œ ìë™ ì„ íƒ
         if (inCover && canLook)
             UpdateEdgeSide();
         else if (!inCover)
             _edgeSide = 0;
         if (inCover && canLook)
         {
-            //ÁÂ¿ì ÀÔ·Â¿¡´Â ¼öÆò °¨µµ »ç¿ë
+            //ì¢Œìš° ì…ë ¥ì—ëŠ” ìˆ˜í‰ ê°ë„ ì‚¬ìš©
             _lookYaw += Input.GetAxis("Mouse X") * _horizontalSensitivity;
             _lookPitch -= Input.GetAxis("Mouse Y") * _verticalSensitivity;
 
-            //º® µÚ·Î Ä«¸Ş¶ó°¡ µ¹¾Æ°¡Áö ¾Êµµ·Ï ¹üÀ§ Á¦ÇÑ
+            //ë²½ ë’¤ë¡œ ì¹´ë©”ë¼ê°€ ëŒì•„ê°€ì§€ ì•Šë„ë¡ ë²”ìœ„ ì œí•œ
             _lookYaw = Mathf.Clamp(_lookYaw, -_horizontalLimit, _horizontalLimit);
 
             _lookPitch = Mathf.Clamp(_lookPitch, _verticalRange.x, _verticalRange.y);
@@ -132,27 +132,27 @@ public class PlayerCoverCamera : MonoBehaviour
         if (inCover)
         {
             Vector3 alongWall = _cover.WallRight * _side;
-            //º®À» µû¶ó º¸¸é¼­ ¾à°£ º® ¹Ù±ùÂÊÀ» ÇâÇÏµµ·Ï ¼³Á¤
+            //ë²½ì„ ë”°ë¼ ë³´ë©´ì„œ ì•½ê°„ ë²½ ë°”ê¹¥ìª½ì„ í–¥í•˜ë„ë¡ ì„¤ì •
             Vector3 viewDirection = -_cover.WallNormal;
             float baseYaw = Mathf.Atan2(viewDirection.x, viewDirection.z) * Mathf.Rad2Deg;
             _orbit.HorizontalAxis.Value = Mathf.LerpAngle(_orbit.HorizontalAxis.Value, baseYaw + _lookYaw, blend);
             _orbit.VerticalAxis.Value = Mathf.Lerp(_orbit.VerticalAxis.Value, _lookPitch, blend);
 
-            //¿­¸° º® ³¡¿¡¼­¸¸ ¿·À¸·Î ÀÌµ¿
+            //ì—´ë¦° ë²½ ëì—ì„œë§Œ ì˜†ìœ¼ë¡œ ì´ë™
             float sideOffset = _edgeSide != 0 ? _sideOffset : 0f;
-            //Ä«¸Ş¶ó È¸Àü Áß½ÉÀ» º® ¹Ù±ù°ú °üÂû ¹æÇâÀ¸·Î ÀÌµ¿
+            //ì¹´ë©”ë¼ íšŒì „ ì¤‘ì‹¬ì„ ë²½ ë°”ê¹¥ê³¼ ê´€ì°° ë°©í–¥ìœ¼ë¡œ ì´ë™
             Vector3 worldOffset = Vector3.up * _coverHeight + _cover.WallNormal * _outwardOffset + alongWall * sideOffset;
-            //¿ùµå ¹æÇâÀ» PlayerÀÇ ·ÎÄÃ ¹æÇâÀ¸·Î º¯È¯
+            //ì›”ë“œ ë°©í–¥ì„ Playerì˜ ë¡œì»¬ ë°©í–¥ìœ¼ë¡œ ë³€í™˜
             targetOffset = _cover.transform.InverseTransformDirection(worldOffset);
 
-            //¸·Èù À§Ä¡¿¡¼­´Â Ä³¸¯ÅÍ¸¦ Áß¾Ó¿¡ ¹èÄ¡
+            //ë§‰íŒ ìœ„ì¹˜ì—ì„œëŠ” ìºë¦­í„°ë¥¼ ì¤‘ì•™ì— ë°°ì¹˜
             float screenX = _edgeSide != 0 ? -_side * _screenOffset : 0f;
             targetScreen = new Vector2(screenX, _normalScreenPosition.y);
 
             targetRadius = _coverRadius;
 
         }
-        //¾öÆó ÁøÀÔ°ú ÇØÁ¦ ½Ã ¹èÄ¡¸¦ ºÎµå·´°Ô º¯°æ
+        //ì—„í ì§„ì…ê³¼ í•´ì œ ì‹œ ë°°ì¹˜ë¥¼ ë¶€ë“œëŸ½ê²Œ ë³€ê²½
         _orbit.TargetOffset = Vector3.Lerp(_orbit.TargetOffset, targetOffset, blend);
         _orbit.Radius = Mathf.Lerp(_orbit.Radius, targetRadius, blend);
 
@@ -167,7 +167,7 @@ public class PlayerCoverCamera : MonoBehaviour
     {
         float enterDistance = _edgeEnterDistance;
         float keepDistance = Mathf.Max(_edgeKeepDistance,enterDistance);
-        //°æ°è¿¡¼­ Ä«¸Ş¶ó°¡ ¹İº¹ ÀüÈ¯µÇ´Â Çö»ó ¹æÁö
+        //ê²½ê³„ì—ì„œ ì¹´ë©”ë¼ê°€ ë°˜ë³µ ì „í™˜ë˜ëŠ” í˜„ìƒ ë°©ì§€
         if(_edgeSide !=0 && _cover.IsAtCoverEdge(_edgeSide, keepDistance))
         {
             _side = _edgeSide;
@@ -186,12 +186,12 @@ public class PlayerCoverCamera : MonoBehaviour
             _edgeSide = 1;
         }else if(leftEdge && rightEdge)
         {
-            //Á¼Àº ¾öÆó¹°¿¡¼­ ¾çÂÊ ¸ğµÎ ³¡ÀÌ¸é ÇöÀç ¹æÇâ À¯Áö
+            //ì¢ì€ ì—„íë¬¼ì—ì„œ ì–‘ìª½ ëª¨ë‘ ëì´ë©´ í˜„ì¬ ë°©í–¥ ìœ ì§€
             _edgeSide = _side;
         }
 
         if (_edgeSide == 0) return;
-        //°üÂû ¹æÇâÀÌ ¹Ù²ğ ¶§ ¸¶¿ì½º ÁÂ¿ì º¸Á¤ ÃÊ±âÈ­
+        //ê´€ì°° ë°©í–¥ì´ ë°”ë€” ë•Œ ë§ˆìš°ìŠ¤ ì¢Œìš° ë³´ì • ì´ˆê¸°í™”
         if (_side != _edgeSide)
             _lookYaw = 0f;
         _side = _edgeSide;

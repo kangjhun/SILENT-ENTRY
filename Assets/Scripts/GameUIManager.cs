@@ -15,17 +15,20 @@ public class GameUIManager : MonoBehaviour
     [SerializeField] TMP_Text _interactionText;
     [SerializeField] TMP_Text _objectiveText;
     [SerializeField] TMP_Text _coinText;
+    [SerializeField] TMP_Text _keyHintText;
 
     [Header("UI 배경")]
     [SerializeField] Image _interactionBackground;
     [SerializeField] Image _objectiveBackground;
     [SerializeField] Image _coinBackground;
     [SerializeField] Image _objectiveAccent;
+    [SerializeField] Image _keyHintBackground;
 
     [Header("목표 위치 표시")]
     [SerializeField] Camera _markerCamera;
     [SerializeField] RectTransform _markerCanvasRect;
     [SerializeField] TMP_Text _objectiveMarkerText;
+    string _customObjectiveMarkerLabel = "◆ 목표물";
 
     [SerializeField] Transform _objectiveMarkerPoint;
     [SerializeField] Transform _escapeMarkerPoint;
@@ -45,6 +48,13 @@ public class GameUIManager : MonoBehaviour
     [Header("시작 안내")]
     [SerializeField] bool _showStartNotice = true;
     [SerializeField, Min(0.1f)] float _startNoticeDuration = 5f;
+
+    [Header("상시 키 힌트 문구")]
+    [SerializeField] bool _showAlwaysKeyHint = true;
+    [SerializeField]
+    string _alwaysKeyHintMessage =
+    "<color=#C7AA70>Shift</color> 달리기   <color=#C7AA70>C</color> 앉기\n" +
+    "<color=#C7AA70>E</color> 엄폐/상호작용   <color=#C7AA70>G</color> 동전";
 
     [Header("일시정지 메뉴")]
     [SerializeField] GameObject _pausePanel;
@@ -89,6 +99,7 @@ public class GameUIManager : MonoBehaviour
         PrepareText(_objectiveText);
         PrepareText(_coinText);
         PrepareText(_objectiveMarkerText);
+        PrepareText(_keyHintText);
         UpdateBackgrounds();
 
         _isPaused = false;
@@ -222,6 +233,7 @@ public class GameUIManager : MonoBehaviour
         UpdateInteractionUI(isPlaying);
         UpdateObjectiveUI(isPlaying);
         UpdateCoinUI(isPlaying);
+        UpdateKeyHintUI(isPlaying);
         UpdateObjectiveMarkerUI(isPlaying);
         UpdateBackgrounds();
         UpdateNoticeUI();
@@ -318,8 +330,15 @@ public class GameUIManager : MonoBehaviour
         }
 
         _objectiveMarkerText.rectTransform.localPosition = new Vector3(localPoint.x, localPoint.y, 0f);
-        string message = hasObjective ? "◆ 탈출 지점" : "◆ 목표물";
+        string message = hasObjective ? "◆ 탈출 지점" : _customObjectiveMarkerLabel;
         SetText(_objectiveMarkerText,message);  
+    }
+
+    public void SetObjectiveMarkerTarget(Transform targetPoint, string label = null)
+    {
+        _objectiveMarkerPoint = targetPoint;
+        if(!string.IsNullOrWhiteSpace(label))
+            _customObjectiveMarkerLabel = label;
     }
 
     void UpdateResultUI()
@@ -375,6 +394,13 @@ public class GameUIManager : MonoBehaviour
 
         SetText(_coinText,$"<color=#C7AA70>동전</color> {count}/{max}");
     }
+
+    void UpdateKeyHintUI(bool isPlaying)
+    {
+        if(_keyHintText == null) return;
+        string message = (isPlaying && _showAlwaysKeyHint) ? _alwaysKeyHintMessage : string.Empty;
+        SetText(_keyHintText,message);
+    }
     //내용이 비어 있으면 숨기고, 달라진 내용만 갱신
     void SetText(TMP_Text text, string message)
     {
@@ -392,7 +418,8 @@ public class GameUIManager : MonoBehaviour
         SetBackground(_interactionBackground, _interactionText);
         SetBackground(_objectiveBackground, _objectiveText);
         SetBackground(_coinBackground, _coinText);
-        SetBackground(_objectiveAccent, _objectiveText); 
+        SetBackground(_objectiveAccent, _objectiveText);
+        SetBackground(_keyHintBackground, _keyHintText);    
     }
     //텍스트 표시 상태에 맞춰 배경도 표시하거나 숨기기
     void SetBackground(Image background, TMP_Text text)
@@ -488,6 +515,7 @@ public class GameUIManager : MonoBehaviour
         SetText(_objectiveText,string.Empty);   
         SetText(_coinText,string.Empty);    
         SetText(_objectiveMarkerText,string.Empty);
+        SetText(_keyHintText,string.Empty);
 
         UpdateBackgrounds();
         HideNotice() ;

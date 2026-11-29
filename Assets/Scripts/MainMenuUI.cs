@@ -4,8 +4,9 @@ using UnityEngine.SceneManagement;
 //시작 화면의 게임 시작, 조작법, 종료 버튼 처리
 public class MainMenuUI : MonoBehaviour
 {
-    [Header("시작할 게임 씬")]
-    [SerializeField] string _gameSceneName;
+    [Header("게임 모드 씬")]
+    [SerializeField] string _beginnerSceneName = "Game_Beginner";
+    [SerializeField] string _normalSceneName = "Game_Normal";
 
     [Header("화면")]
     [SerializeField] GameObject _mainMenuBox;
@@ -43,37 +44,47 @@ public class MainMenuUI : MonoBehaviour
             _audioSource.PlayOneShot(_clickSound);
     }
 
-    public void StartGame()
+    public void StartBeginnerMode()
+    {
+        LoadGameScene(_beginnerSceneName);
+    }
+
+    public void StartNormalMode()
+    {
+        LoadGameScene(_normalSceneName);
+    }
+
+    public void LoadGameScene(string targetSceneName)
     {
         //씬을 중복으로 불러오지 않도록 차단
         if(_isLoading) return;
-        if (string.IsNullOrWhiteSpace(_gameSceneName))
+        if (string.IsNullOrWhiteSpace(targetSceneName))
         {
-            Debug.LogError("시작할 게임 씬 이름을 입력하세요.", this);
+            Debug.LogError("불러올 게임 씬 이름을 입력하세요.", this);
             return;
         }
         //설정된 씬을 불러올 수 있는지 확인
-        if (!Application.CanStreamedLevelBeLoaded(_gameSceneName))
+        if (!Application.CanStreamedLevelBeLoaded(targetSceneName))
         {
-            Debug.LogError($"'{_gameSceneName}' 씬을 불러올 수 없습니다. " + "씬 이름과 빌드 씬 목록을 확인하세요.",this);
+            Debug.LogError($"'{targetSceneName}' 씬을 불러올 수 없습니다. " + "씬 이름과 빌드 씬 목록을 확인하세요.",this);
             return;
         }
         _isLoading = true;
         PlayClickSound();
 
-        StartCoroutine(LoadGameAfterSound());
+        StartCoroutine(LoadGameAfterSound(targetSceneName));
         
         
     }
 
-    IEnumerator LoadGameAfterSound()
+    IEnumerator LoadGameAfterSound(string targetSceneName)
     {
         Time.timeScale = 1f;
 
         float delay = _clickSound != null ? Mathf.Min(_clickSound.length, 0.3f) : 0f;
         if(delay > 0f)
             yield return new WaitForSeconds(delay);
-        SceneManager.LoadScene(_gameSceneName); 
+        SceneManager.LoadScene(targetSceneName); 
 
     }
     //기본 메뉴를 숨기고 조작법 표시
@@ -104,6 +115,8 @@ public class MainMenuUI : MonoBehaviour
 
     public void QuitGame()
     {
+        if (_isLoading) return;
+        _isLoading = true;
         PlayClickSound();
         StartCoroutine(QuitAfterSound());
 

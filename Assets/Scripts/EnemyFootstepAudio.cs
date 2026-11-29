@@ -1,6 +1,6 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.AI;
-//Ãß°İ Áß ¹ßÀÌ ¹Ù´Ú¿¡ ´êÀ» ¶§ ¹ß¼Ò¸® Àç»ı
+//ì¶”ê²© ì¤‘ ë°œì´ ë°”ë‹¥ì— ë‹¿ì„ ë•Œ ë°œì†Œë¦¬ ì¬ìƒ
 [RequireComponent(typeof(AudioSource))]
 public class EnemyFootstepAudio : MonoBehaviour
 {
@@ -22,14 +22,14 @@ public class EnemyFootstepAudio : MonoBehaviour
             _audioSource = GetComponent<AudioSource>();
     }
 
-    //´Ş¸®±â ¾Ö´Ï¸ŞÀÌ¼Ç¿¡¼­ ¹ßÀÌ ´ê´Â ¼ø°£ È£Ãâ
+    //ë‹¬ë¦¬ê¸° ì• ë‹ˆë©”ì´ì…˜ì—ì„œ ë°œì´ ë‹¿ëŠ” ìˆœê°„ í˜¸ì¶œ
     public void PlayFootstep()
     {
         if (!isActiveAndEnabled || Time.timeScale == 0f) return;
         if(_fsm==null || !_fsm.isActiveAndEnabled || !_fsm.IsChasing) return;
         if (_agent == null || !_agent.enabled || !_agent.isOnNavMesh || _agent.isStopped) return; 
 
-        //½ÇÁ¦·Î ÀÌµ¿ÇÏÁö ¾ÊÀ¸¸é ¼Ò¸® »ı·«
+        //ì‹¤ì œë¡œ ì´ë™í•˜ì§€ ì•Šìœ¼ë©´ ì†Œë¦¬ ìƒëµ
         Vector3 velocity = _agent.velocity;
         velocity.y = 0f;
 

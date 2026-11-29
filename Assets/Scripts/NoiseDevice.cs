@@ -77,7 +77,7 @@ public class NoiseDevice : MonoBehaviour,IInteractable
         foreach(EnemyFSM enemy in _enemies)
         {
             if (enemy == null) continue;
-            enemy.HearNoise(transform.position, _hearingRadius,1);
+            enemy.HearNoise(transform.position, _hearingRadius,1,true);
         }
     }
 

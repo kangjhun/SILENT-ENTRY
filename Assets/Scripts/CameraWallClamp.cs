@@ -1,27 +1,27 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using Unity.Cinemachine;
 
 [ExecuteAlways]
 [SaveDuringPlay]
 public class CameraWallClamp : CinemachineExtension
 {
-    [Header("±âÁØ ´ë»ó")]
+    [Header("ê¸°ì¤€ ëŒ€ìƒ")]
     [SerializeField] Transform _playerRoot;
     [SerializeField] PlayerCover _playerCover;
 
-    [Header("º® Ãæµ¹ Â÷´Ü")]
+    [Header("ë²½ ì¶©ëŒ ì°¨ë‹¨")]
     [SerializeField] LayerMask _obstacleMask;
     [SerializeField] float _pivotHeight = 1.45f;
     [SerializeField, Min(0.02f)] float _probeRadius = 0.12f;
     [SerializeField, Min(0f)] float _wallMargin = 0.22f;
     [SerializeField, Min(0.1f)] float _minDistanceFromPivot = 0.42f;
 
-    [Header("Æ¨±è ¹æÁö ¹× Á¦ÀÚ¸® º¹±Í")]
+    [Header("íŠ•ê¹€ ë°©ì§€ ë° ì œìžë¦¬ ë³µê·€")]
     [SerializeField] bool _preventSnapBounce = true;
     [SerializeField, Min(0.1f)] float _maxStepDistance = 0.45f;
     [SerializeField, Min(1f)] float _returnSpeed = 24f;
 
-    [Header("³ôÀÌ Ä¡¼ÚÀ½ Á¦ÇÑ (ÀÏ¹Ý ÀÌµ¿ ½Ã)")]
+    [Header("ë†’ì´ ì¹˜ì†ŸìŒ ì œí•œ (ì¼ë°˜ ì´ë™ ì‹œ)")]
     [SerializeField] bool _clampHeight = true;
     [SerializeField] float _maxHeightAbovePlayer = 2.55f;
 
@@ -79,7 +79,7 @@ public class CameraWallClamp : CinemachineExtension
         Vector3 pivot = _playerRoot.position + Vector3.up * _pivotHeight;
         Vector3 desiredPos = state.RawPosition;
 
-        // 1. ³ôÀÌ Ä¡¼ÚÀ½ Á¦ÇÑ
+        // 1. ë†’ì´ ì¹˜ì†ŸìŒ ì œí•œ
         if (_clampHeight)
         {
             float maxCamY = _playerRoot.position.y + _maxHeightAbovePlayer;
@@ -87,7 +87,7 @@ public class CameraWallClamp : CinemachineExtension
                 desiredPos.y = maxCamY;
         }
 
-        // 2. ÇÃ·¹ÀÌ¾î ±âÁØÁ¡¿¡¼­ ¸ñÇ¥ Ä«¸Þ¶ó À§Ä¡±îÁö º® °üÅë ¿©ºÎ °Ë»ç
+        // 2. í”Œë ˆì´ì–´ ê¸°ì¤€ì ì—ì„œ ëª©í‘œ ì¹´ë©”ë¼ ìœ„ì¹˜ê¹Œì§€ ë²½ ê´€í†µ ì—¬ë¶€ ê²€ì‚¬
         Vector3 toCam = desiredPos - pivot;
         float dist = toCam.magnitude;
 
@@ -101,7 +101,7 @@ public class CameraWallClamp : CinemachineExtension
             }
         }
 
-        // 3. Æ¨°Ü ³ª°¡´Â ±Þ°ÝÇÑ ÁÂÇ¥ Á¡ÇÁ ¾ïÁ¦ ¹× Á¦ÀÚ¸® º¹±Í
+        // 3. íŠ•ê²¨ ë‚˜ê°€ëŠ” ê¸‰ê²©í•œ ì¢Œí‘œ ì í”„ ì–µì œ ë° ì œìžë¦¬ ë³µê·€
         if (_preventSnapBounce)
         {
             float safeDt = Mathf.Max(deltaTime, 0.0001f);
@@ -115,7 +115,7 @@ public class CameraWallClamp : CinemachineExtension
                 float jumpDist = Vector3.Distance(_smoothedCamPos, desiredPos);
                 if (jumpDist > _maxStepDistance)
                 {
-                    // ÇÑ ¹ø¿¡ Å©°Ô Æ¢´Â °æ¿ì »óÇÑ °Å¸®¸¸Å­¸¸ ÀÌµ¿½ÃÅ² µÚ ºü¸£°Ô Á¦ÀÚ¸®·Î ¼ö·Å
+                    // í•œ ë²ˆì— í¬ê²Œ íŠ€ëŠ” ê²½ìš° ìƒí•œ ê±°ë¦¬ë§Œí¼ë§Œ ì´ë™ì‹œí‚¨ ë’¤ ë¹ ë¥´ê²Œ ì œìžë¦¬ë¡œ ìˆ˜ë ´
                     Vector3 stepPos = Vector3.MoveTowards(_smoothedCamPos, desiredPos, _maxStepDistance);
                     _smoothedCamPos = Vector3.Lerp(stepPos, desiredPos, 1f - Mathf.Exp(-_returnSpeed * safeDt));
                 }
@@ -125,7 +125,7 @@ public class CameraWallClamp : CinemachineExtension
                 }
             }
 
-            // º¹±Í °úÁ¤¿¡¼­µµ º®À» ¶ÕÁö ¾Êµµ·Ï ÇÑ ¹ø ´õ Å¬·¥ÇÁ
+            // ë³µê·€ ê³¼ì •ì—ì„œë„ ë²½ì„ ëš«ì§€ ì•Šë„ë¡ í•œ ë²ˆ ë” í´ëž¨í”„
             Vector3 smoothToCam = _smoothedCamPos - pivot;
             float smoothDist = smoothToCam.magnitude;
             if (smoothDist > 0.001f)

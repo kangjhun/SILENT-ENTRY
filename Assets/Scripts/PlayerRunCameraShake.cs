@@ -1,18 +1,18 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using Unity.Cinemachine;
 [RequireComponent(typeof(CinemachineBasicMultiChannelPerlin))]
 public class PlayerRunCameraShake : MonoBehaviour
 {
-    [Header("ÇÃ·¹ÀÌ¾î ÂüÁ¶")]
+    [Header("í”Œë ˆì´ì–´ ì°¸ì¡°")]
     [SerializeField] PlayerMovement _movement;
     [SerializeField] PlayerCover _cover;
     [SerializeField] PlayerCoinThrower _coinThrower;
 
-    [Header("´Þ¸®±â Èçµé¸²")]
+    [Header("ë‹¬ë¦¬ê¸° í”ë“¤ë¦¼")]
     [SerializeField, Min(0f)] float _runAmplitude = 0.15f;
     [SerializeField, Min(0f)] float _runFrequency = 1.5f;
 
-    [Tooltip("Èçµé¸²ÀÌ ÄÑÁö°í ²¨Áö´Â ÀüÈ¯ ½Ã°£")]
+    [Tooltip("í”ë“¤ë¦¼ì´ ì¼œì§€ê³  êº¼ì§€ëŠ” ì „í™˜ ì‹œê°„")]
     [SerializeField, Min(0.01f)] float _transitionTime = 0.2f;
 
     CinemachineBasicMultiChannelPerlin _noise;
@@ -23,7 +23,7 @@ public class PlayerRunCameraShake : MonoBehaviour
         _noise.AmplitudeGain = 0f;
         if(_movement == null)
         {
-            Debug.LogError("PlayerRunCameraShake¿¡ PlayerMovement¸¦ ¿¬°áÇÏ¼¼¿ä.");
+            Debug.LogError("PlayerRunCameraShakeì— PlayerMovementë¥¼ ì—°ê²°í•˜ì„¸ìš”.");
             enabled = false;
         }
     }
@@ -34,14 +34,14 @@ public class PlayerRunCameraShake : MonoBehaviour
 
         bool usingCoin = _coinThrower != null && (_coinThrower.IsCharging || _coinThrower.IsThrowing);
         bool canShake = _movement.isActiveAndEnabled && _movement.IsRunning && !inCover && !usingCoin && Cursor.lockState == CursorLockMode.Locked && Time.timeScale > 0f;
-        //ÀÏ½ÃÁ¤Áö, ¸Þ´º Áß¿¡´Â Áï½Ã Á¦°Å
+        //ì¼ì‹œì •ì§€, ë©”ë‰´ ì¤‘ì—ëŠ” ì¦‰ì‹œ ì œê±°
         if(Time.timeScale <=0f || Cursor.lockState != CursorLockMode.Locked)
         {
             _noise.AmplitudeGain = 0f;
             return;
         }
         float targetAmplitude = canShake ? _runAmplitude : 0f;
-        //½ÃÀÛ°ú Á¤Áö ½Ã Èçµé¸²À» ºÎµå·´°Ô º¯°æ
+        //ì‹œìž‘ê³¼ ì •ì§€ ì‹œ í”ë“¤ë¦¼ì„ ë¶€ë“œëŸ½ê²Œ ë³€ê²½
         float blend = 1f - Mathf.Exp(-3f * Time.deltaTime / _transitionTime);
 
         _noise.AmplitudeGain = Mathf.Lerp(_noise.AmplitudeGain,targetAmplitude, blend);
